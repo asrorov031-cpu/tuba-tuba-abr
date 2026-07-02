@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUBA Online Market</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:
+    linear-gradient(
+        rgba(0,0,0,.25),
+        rgba(0,0,0,.45)
+    ),
+    url("images-1/YOUR_BACKGROUND_IMAGE.png");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+}
+header{
+    width:95%;
+    max-width:1700px;
+    margin:20px auto 0;
+    padding:15px 30px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+
+    background:rgba(255,255,255,.03);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,215,0,.18);
+    border-radius:60px;
+
+    box-shadow:
+        0 0 25px rgba(255,166,0,.10),
+        0 0 40px rgba(255,166,0,.05);
+
+    flex-wrap:wrap;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex-shrink:0;
+}
+
+.logo img{
+    width:55px;
+    height:55px;
+    object-fit:cover;
+    border-radius:50%;
+
+    filter:
+        drop-shadow(0 0 10px #ffb300)
+        drop-shadow(0 0 25px #ffb300);
+}
+
+.logo h1{
+    font-size:34px;
+    color:#fff;
+    letter-spacing:5px;
+    white-space:nowrap;
+}
+
+header ul{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+
+    gap:15px;
+
+    list-style:none;
+}
+
+header ul li{
+
+    padding:12px 22px;
+    border-radius:40px;
+
+    cursor:pointer;
+
+    transition:.35s ease;
+}
+
+header ul li:hover{
+
+    color:#ffb300;
+
+    background:rgba(255,255,255,.05);
+
+    box-shadow:
+        0 0 20px rgba(255,179,0,.5);
+
+}
+
+.active{
+
+    background:rgba(255,179,0,.10);
+
+    border:1px solid rgba(255,179,0,.35);
+
+    box-shadow:
+        0 0 15px #ffb300,
+        0 0 35px rgba(255,179,0,.35);
+
+}
+
+.icons{
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+
+    gap:15px;
+
+}
+
+.icon{
+
+    width:55px;
+    height:55px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(255,255,255,.03);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.10);
+
+    cursor:pointer;
+
+    transition:.35s ease;
+
+}
+
+.icon:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 0 25px #ffb300;
+
+}
+
+.icon i{
+
+    color:#ffb300;
+
+    font-size:20px;
+
+    text-shadow:
+        0 0 10px #ffb300;
+
+}
+
+.cart{
+
+    position:relative;
+
+}
+
+.cart span{
+
+    position:absolute;
+
+    top:2px;
+    right:4px;
+
+    width:22px;
+    height:22px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#8a2be2;
+
+    color:#fff;
+
+    font-size:12px;
+
+    box-shadow:
+        0 0 15px #8a2be2;
+
+}
+
+.lang{
+
+    padding:15px 22px;
+
+    border-radius:40px;
+
+    background:rgba(255,255,255,.03);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    white-space:nowrap;
+
+    cursor:pointer;
+
+}
+
+.lang span{
+
+    margin-left:15px;
+
+    opacity:.6;
+
+}
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+width:95%;
+max-width:1700px;
+margin:50px auto 0;
+gap:40px;
+flex-wrap:wrap;
+}
+.info-box{
+width:300px;
+padding:25px;
+margin-bottom:25px;
+display:flex;
+align-items:center;
+gap:20px;
+border-radius:40px;
+background:rgba(255,255,255,.03);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,166,0,.15);
+transition:.4s;
+}
+.info-box:hover{
+transform:translateY(-10px);
+box-shadow:0 0 30px rgba(255,179,0,.3);
+}
+.info-box i{
+font-size:32px;
+color:#ffb300;
+text-shadow:0 0 15px #ffb300,0 0 40px #ffb300;
+}
+.info-box h3{
+font-size:20px;
+}
+.info-box p{
+opacity:.7;
+}
+.center{
+flex:1;
+min-width:300px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+}
+.main-logo{
+width:500px;
+max-width:100%;
+border-radius:270px;
+animation:float 3s ease-in-out infinite;
+filter:drop-shadow(0 0 40px #ffb300) drop-shadow(0 0 100px #ffb300);
+}
+.circle{
+display:none;
+}
+.center h1{
+font-size:90px;
+letter-spacing:12px;
+margin-top:-40px;
+text-shadow:0 0 20px #ffb300,0 0 60px #ffb300;
+}
+.center p{
+font-size:22px;
+letter-spacing:8px;
+color:#ddd;
+}
+.search-area{
+width:85%;
+max-width:1700px;
+margin:50px auto 0;
+}
+
+.search-box{
+min-height:85px;
+border-radius:70px;
+display:flex;
+align-items:center;
+padding:12px 25px;
+background:rgba(255,255,255,.03);
+backdrop-filter:blur(20px);
+border:2px solid rgba(138,43,226,.4);
+box-shadow:0 0 25px rgba(138,43,226,.5);
+gap:20px;
+flex-wrap:wrap;
+}
+
+.search-box i{
+font-size:24px;
+color:white;
+}
+
+.search-box input{
+flex:1;
+min-width:250px;
+background:none;
+border:none;
+outline:none;
+color:white;
+font-size:20px;
+}
+
+.search-box input::placeholder{
+color:#aaa;
+}
+
+.search-box button{
+width:220px;
+min-height:60px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#6a00ff,#a100ff);
+color:white;
+font-size:20px;
+cursor:pointer;
+box-shadow:0 0 25px #8a2be2,0 0 50px rgba(138,43,226,.4);
+transition:.4s;
+}
+
+.search-box button:hover{
+transform:scale(1.05);
+}
+.categories{
+width:95%;
+max-width:1700px;
+margin:40px auto 0;
+display:grid;
+grid-template-columns:repeat(8,1fr);
+gap:25px;
+}
+
+.card{
+min-height:170px;
+border-radius:35px;
+background:rgba(255,255,255,.03);
+backdrop-filter:blur(20px);
+border:1px solid rgba(138,43,226,.4);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+cursor:pointer;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px #8a2be2,0 0 50px rgba(138,43,226,.3);
+}
+
+.card i{
+font-size:55px;
+color:#ffb300;
+text-shadow:0 0 15px #ffb300,0 0 35px #ffb300;
+}
+
+.card p{
+margin-top:20px;
+font-size:18px;
+word-break:break-word;
+}
+.features{
+width:95%;
+max-width:1700px;
+margin:40px auto 0;
+display:grid;
+grid-template-columns:repeat(3,1fr) 350px;
+gap:25px;
+}
+
+.feature{
+padding:30px;
+border-radius:40px;
+background:rgba(255,255,255,.03);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,179,0,.15);
+display:flex;
+align-items:center;
+gap:20px;
+transition:.4s;
+}
+
+.feature:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(255,179,0,.3);
+}
+
+.feature i{
+font-size:45px;
+color:#ffb300;
+text-shadow:0 0 15px #ffb300;
+flex-shrink:0;
+}
+
+.feature h3{
+font-size:22px;
+}
+
+.feature p{
+opacity:.7;
+line-height:1.6;
+}
+
+.buy-btn{
+width:100%;
+height:100%;
+min-height:120px;
+border:none;
+border-radius:40px;
+font-size:24px;
+font-weight:600;
+color:white;
+cursor:pointer;
+background:linear-gradient(45deg,#5a00ff,#a100ff);
+box-shadow:0 0 30px #8a2be2,0 0 60px rgba(138,43,226,.3);
+transition:.4s;
+}
+
+.buy-btn:hover{
+transform:scale(1.05);
+}
+@media(max-width:1400px){
+.categories{
+grid-template-columns:repeat(4,1fr);
+}
+.features{
+grid-template-columns:repeat(2,1fr);
+}
+.hero{
+justify-content:center;
+}
+.center h1{
+font-size:70px;
+}
+.main-logo{
+width:420px;
+}
+}
+
+@media(max-width:992px){
+header{
+justify-content:center;
+padding:20px;
+border-radius:30px;
+}
+header ul{
+justify-content:center;
+}
+.hero{
+flex-direction:column;
+text-align:center;
+}
+.info-box{
+width:100%;
+max-width:500px;
+}
+.main-logo{
+width:320px;
+}
+.center h1{
+font-size:55px;
+letter-spacing:5px;
+margin-top:0;
+}
+.center p{
+font-size:18px;
+letter-spacing:3px;
+}
+.search-area{
+width:95%;
+}
+.search-box{
+border-radius:35px;
+padding:20px;
+}
+.search-box input{
+min-width:100%;
+}
+.search-box button{
+width:100%;
+}
+.categories{
+grid-template-columns:repeat(3,1fr);
+}
+.features{
+grid-template-columns:1fr;
+}
+.buy-btn{
+height:80px;
+}
+}
+
+@media(max-width:768px){
+.logo h1{
+font-size:24px;
+letter-spacing:2px;
+}
+header ul li{
+padding:10px 16px;
+font-size:14px;
+}
+.icon{
+width:48px;
+height:48px;
+}
+.lang{
+padding:12px 18px;
+}
+.main-logo{
+width:250px;
+}
+.center h1{
+font-size:38px;
+letter-spacing:2px;
+}
+.center p{
+font-size:15px;
+letter-spacing:2px;
+}
+.categories{
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+.card{
+min-height:140px;
+}
+.card i{
+font-size:42px;
+}
+.card p{
+font-size:15px;
+}
+.feature{
+flex-direction:column;
+text-align:center;
+}
+.feature i{
+font-size:38px;
+}
+}
+
+@media(max-width:480px){
+header{
+width:96%;
+padding:15px;
+}
+.logo{
+flex-direction:column;
+}
+.logo h1{
+font-size:20px;
+}
+.hero{
+margin-top:30px;
+}
+.info-box{
+padding:20px;
+}
+.main-logo{
+width:200px;
+}
+.center h1{
+font-size:30px;
+}
+.center p{
+font-size:13px;
+}
+.search-box{
+padding:15px;
+gap:15px;
+}
+.search-box button{
+height:55px;
+font-size:18px;
+}
+.categories{
+grid-template-columns:1fr;
+}
+.card{
+min-height:130px;
+}
+.buy-btn{
+font-size:20px;
+height:70px;
+}
+}
+</style>
+<body>
+    <header>
+        <div class="logo">
+            <img src="images-1/phototubaaa_2026-06-21_16-40-41.jpg">
+            <h1>TUBA</h1>
+        </div>
+        <ul>
+            <li class="active">
+                <i class="fa-solid fa-house"></i>
+                Bosh sahifa
+            </li>
+            <li>Kategoriyalar</li>
+            <li>Aksiyalar</li>
+            <li>Yangi mahsulotlar</li>
+            <li>Biz haqimizda</li>
+            <li>Aloqa</li>
+        </ul>
+        <div class="icons">
+            <div class="icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div class="icon">
+                <i class="fa-regular fa-heart"></i>
+            </div>
+            <div class="icon cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>3</span>
+            </div>
+            <div class="lang">
+                UZ
+                <span>RU</span>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="left-box">
+            <div class="info-box">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div>
+                    <h3>100% ORIGINAL</h3>
+                    <p>Kafolat bilan</p>
+                </div>
+            </div>
+            <div class="info-box">
+                <i class="fa-solid fa-truck"></i>
+                <div>
+                    <h3>TEZ YETKAZIB BERISH</h3>
+                    <p>1-3 kun ichida</p>
+                </div>
+            </div>
+        </div>
+        <div class="center"></div>
+        <div class="right-box">
+            <div class="info-box">
+                <i class="fa-solid fa-award"></i>
+                <div>
+                    <h3>SIFAT KAFOLATI</h3>
+                    <p>Ishonchli mahsulotlar</p>
+                </div>
+            </div>
+            <div class="info-box">
+                <i class="fa-solid fa-headset"></i>
+                <div>
+                    <h3>24/7 QO'LLAB QUVVATLASH</h3>
+                    <p>Har doim siz bilan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="search-area">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Mahsulot qidirish...">
+            <button>
+                Qidirish
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </section>
+    <section class="categories">
+        <div class="card">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <p>Telefonlar</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-laptop"></i>
+            <p>Noutbuklar</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-tv"></i>
+            <p>Televizorlar</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-headphones"></i>
+            <p>Quloqchinlar</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-clock"></i>
+            <p>Smart Watch</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-gamepad"></i>
+            <p>O'yin pristavkalari</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-camera"></i>
+            <p>Foto & Video</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-border-all"></i>
+            <p>Barchasi</p>
+        </div>
+    </section>
+    <section class="features">
+        <div class="feature">
+            <i class="fa-regular fa-gem"></i>
+            <div>
+                <h3>Eng yaxshi narxlar</h3>
+                <p>Siz uchun qulay narxlar</p>
+            </div>
+        </div>
+        <div class="feature">
+            <i class="fa-solid fa-percent"></i>
+            <div>
+                <h3>Doimiy aksiyalar</h3>
+                <p>Chegirmalar va bonuslar</p>
+            </div>
+        </div>
+        <div class="feature">
+            <i class="fa-solid fa-gift"></i>
+            <div>
+                <h3>Bonus va sovg'alar</h3>
+                <p>Sodiq mijozlar uchun</p>
+            </div>
+        </div>
+        <button class="buy-btn">
+            HOZIR XARID QILING
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </section>
+<script src="script.js"></script>
+
+</body>
+</html>
+
+<script>
+    window.addEventListener("scroll", ()=>{
+    const header = document.querySelector("header");
+    if(window.scrollY > 50){
+        header.style.background="rgba(255,255,255,0.05)";
+        header.style.boxShadow=
+        `
+        0 0 35px rgba(255,179,0,.15),
+        0 0 60px rgba(255,179,0,.08)
+        `;
+    }
+    else{
+        header.style.background="rgba(255,255,255,.03)";
+        header.style.boxShadow=
+        `
+        0 0 25px rgba(255,179,0,.1),
+        0 0 40px rgba(255,179,0,.05)
+        `;
+    }
+});
+const cards=document.querySelectorAll(".card");
+cards.forEach(card=>{
+card.addEventListener("mousemove",(e)=>{
+const x=e.offsetX;
+const y=e.offsetY;
+    card.style.background=`
+    radial-gradient(
+    circle at ${x}px ${y}px,
+    rgba(138,43,226,.25),
+    rgba(255,255,255,.03)
+    )
+    `;
+});
+    card.addEventListener("mouseleave",()=>{
+    card.style.background="rgba(255,255,255,.03)";
+})
+})
+const input=document.querySelector(".search-box input");
+const searchBox=document.querySelector(".search-box");
+    input.addEventListener("focus",()=>{
+    searchBox.style.boxShadow=`
+    0 0 25px #8a2be2,
+    0 0 55px rgba(138,43,226,.7),
+    0 0 90px rgba(138,43,226,.4)
+    `;
+});
+    input.addEventListener("blur",()=>{
+    searchBox.style.boxShadow=`
+    0 0 25px rgba(138,43,226,.5)
+    `;
+});
+    for(let i=0;i<40;i++){
+        const particle=document.createElement("div");
+        particle.classList.add("particle");
+        document.body.appendChild(particle);
+        particle.style.left=Math.random()*100+"vw";
+        particle.style.top=Math.random()*100+"vh";
+        particle.style.animationDuration=
+        Math.random()*8+4+"s";
+        particle.style.animationDelay=
+        Math.random()*5+"s";
+}
+const logo=document.querySelector(".main-logo");
+document.addEventListener("mousemove",(e)=>{
+    const x=(window.innerWidth/2-e.pageX)/40;
+    const y=(window.innerHeight/2-e.pageY)/40;
+    logo.style.transform=
+    `translate(${x}px,${y}px)`;
+});
+const btn=document.querySelector(".buy-btn");
+    btn.addEventListener("mouseenter",()=>{
+    btn.style.boxShadow=`
+    0 0 35px #8a2be2,
+    0 0 70px #8a2be2,
+    0 0 110px rgba(138,43,226,.5)
+    `;
+});
+    btn.addEventListener("mouseleave",()=>{
+    btn.style.boxShadow=`
+    0 0 30px #8a2be2,
+    0 0 60px rgba(138,43,226,.3)
+    `;
+});
+const icons=document.querySelectorAll(".icon");
+    icons.forEach(icon=>{
+    icon.addEventListener("mouseenter",()=>{
+    icon.style.transform=
+    "translateY(-7px) rotate(12deg)";
+  }
+);
+    icon.addEventListener("mouseleave",()=>{
+    icon.style.transform=
+    "translateY(0px) rotate(0deg)";
+  }
+);
+
+});
+</script>
